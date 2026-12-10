@@ -1,129 +1,132 @@
 public class ArrayUtility {
 
-    public static void print(int[] squad) {
-        for (int homie = 0; homie < squad.length; homie++) {
-            System.out.print(squad[homie]);
-            if (homie < squad.length - 1) {
-                System.out.print(", ");
+    public static void print(int[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            if (i == arr.length - 1) {
+                System.out.print(arr[i]);
+            } else {
+                System.out.print(arr[i] + ", ");
             }
         }
         System.out.println();
     }
 
-    public static int sum(int[] auraPoints) {
-        int totalRizz = 0;
-        for (int vibe : auraPoints) {
-            totalRizz += vibe;
+    public static int sum(int[] arr) {
+        int total = 0;
+        for (int i = 0; i < arr.length; i++) {
+            total += arr[i];
         }
-        return totalRizz;
+        return total;
     }
 
-    public static double average(int[] midGrades) {
-        if (midGrades.length == 0) {
+    public static double average(int[] arr) {
+        if (arr.length == 0) {
             return 0.0;
         }
-        double rawVibe = (double) sum(midGrades) / midGrades.length;
-        if (rawVibe >= 0) {
-            return (int) (rawVibe * 100 + 0.5) / 100.0;
-        } else {
-            return (int) (rawVibe * 100 - 0.5) / 100.0;
-        }
+        double avg = (double) sum(arr) / arr.length;
+        return Math.round(avg * 100.0) / 100.0;
     }
 
-    public static int minimum(int[] lowkeyNumbers) {
-        int smolVibe = lowkeyNumbers[0];
-        for (int npc = 1; npc < lowkeyNumbers.length; npc++) {
-            if (lowkeyNumbers[npc] < smolVibe) {
-                smolVibe = lowkeyNumbers[npc];
+    public static int minimum(int[] arr) {
+        int min = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] < min) {
+                min = arr[i];
             }
         }
-        return smolVibe;
+        return min;
     }
 
-    public static int maximum(int[] goatedList) {
-        int mainCharacter = goatedList[0];
-        for (int bro = 1; bro < goatedList.length; bro++) {
-            if (goatedList[bro] > mainCharacter) {
-                mainCharacter = goatedList[bro];
+    public static int maximum(int[] arr) {
+        int max = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
             }
         }
-        return mainCharacter;
+        return max;
     }
 
-    public static int evenCount(int[] vibeCheck) {
-        int validCount = 0;
-        for (int drip : vibeCheck) {
-            if (drip % 2 == 0) {
-                validCount++;
+    public static int evenCount(int[] arr) {
+        int count = 0;
+        for (int num : arr) {
+            if (num % 2 == 0) {
+                count++;
             }
         }
-        return validCount;
+        return count;
     }
 
-    public static int[] reverseOne(int[] unoCard) {
-        int[] plotTwist = new int[unoCard.length];
-        for (int fam = 0; fam < unoCard.length; fam++) {
-            plotTwist[fam] = unoCard[unoCard.length - 1 - fam];
+    public static int[] reverseOne(int[] arr) {
+        int[] result = new int[arr.length];
+        int index = 0;
+        for (int i = arr.length - 1; i >= 0; i--) {
+            result[index] = arr[i];
+            index++;
         }
-        return plotTwist;
+        return result;
     }
 
-    public static void reverseTwo(int[] timeline) {
-        for (int flip = 0; flip < timeline.length / 2; flip++) {
-            int placeholder = timeline[flip];
-            timeline[flip] = timeline[timeline.length - 1 - flip];
-            timeline[timeline.length - 1 - flip] = placeholder;
+    public static void reverseTwo(int[] arr) {
+        int left = 0;
+        int right = arr.length - 1;
+        while (left < right) {
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+            left++;
+            right--;
         }
     }
 
-    public static boolean linearSearchInt(int[] chat, int targetRizz) {
-        for (int msg : chat) {
-            if (msg == targetRizz) {
+    public static boolean linearSearchInt(int[] arr, int target) {
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] == target) {
                 return true;
             }
         }
         return false;
     }
 
-    public static boolean linearSearchString(String[] groupChat, String tea) {
-        for (String yap : groupChat) {
-            if (yap != null && yap.equals(tea)) {
+    public static boolean linearSearchString(String[] arr, String target) {
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] == null && target == null) {
                 return true;
             }
-            if (yap == null && tea == null) {
+            if (arr[i] != null && arr[i].equals(target)) {
                 return true;
             }
         }
         return false;
     }
 
-    public static void multiplyByTwo(int[] glowUp) {
-        for (int flex = 0; flex < glowUp.length; flex++) {
-            glowUp[flex] *= 2;
+    public static void multiplyByTwo(int[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = arr[i] * 2;
         }
     }
 
-    public static void multiplyByN(int[] stonks, int multiplier) {
-        for (int grind = 0; grind < stonks.length; grind++) {
-            stonks[grind] *= multiplier;
+    public static void multiplyByN(int[] arr, int n) {
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = arr[i] * n;
         }
     }
 
-    public static String toString(int[] lore) {
-        String receipts = "";
-        for (int chapter = 0; chapter < lore.length; chapter++) {
-            receipts += lore[chapter];
-            if (chapter < lore.length - 1) {
-                receipts += ",";
+    public static String toString(int[] arr) {
+        String str = "";
+        for (int i = 0; i < arr.length; i++) {
+            str += arr[i];
+            if (i != arr.length - 1) {
+                str += ",";
             }
         }
-        return receipts;
+        return str;
     }
 
-    public static boolean twoSum(int[] besties, int goalVibe) {
-        for (int duoOne = 0; duoOne < besties.length; duoOne++) {
-            for (int duoTwo = duoOne + 1; duoTwo < besties.length; duoTwo++) {
-                if (besties[duoOne] + besties[duoTwo] == goalVibe) {
+    public static boolean twoSum(int[] arr, int target) {
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[i] + arr[j] == target) {
                     return true;
                 }
             }
@@ -131,45 +134,51 @@ public class ArrayUtility {
         return false;
     }
 
-    public static void shiftRight(int[] playlist) {
-        if (playlist.length <= 1) {
+    public static void shiftRight(int[] arr) {
+        if (arr.length <= 1) {
             return;
         }
-        int lastBanger = playlist[playlist.length - 1];
-        for (int track = playlist.length - 1; track > 0; track--) {
-            playlist[track] = playlist[track - 1];
+        int last = arr[arr.length - 1];
+        for (int i = arr.length - 1; i > 0; i--) {
+            arr[i] = arr[i - 1];
         }
-        playlist[0] = lastBanger;
+        arr[0] = last;
     }
 
-    public static void shiftLeft(int[] queue) {
-        if (queue.length <= 1) {
+    public static void shiftLeft(int[] arr) {
+        if (arr.length <= 1) {
             return;
         }
-        int firstUp = queue[0];
-        for (int spot = 0; spot < queue.length - 1; spot++) {
-            queue[spot] = queue[spot + 1];
+        int first = arr[0];
+        for (int i = 0; i < arr.length - 1; i++) {
+            arr[i] = arr[i + 1];
         }
-        queue[queue.length - 1] = firstUp;
+        arr[arr.length - 1] = first;
     }
 
-    public static void shiftRightNTimes(int[] rotation, int spins) {
-        if (rotation.length <= 1) {
+    public static void shiftRightNTimes(int[] arr, int n) {
+        if (arr.length <= 1) {
             return;
         }
-        int realSpins = spins % rotation.length;
-        for (int loop = 0; loop < realSpins; loop++) {
-            shiftRight(rotation);
+        int shifts = n % arr.length;
+        if (shifts < 0) {
+            shifts += arr.length;
+        }
+        for (int i = 0; i < shifts; i++) {
+            shiftRight(arr);
         }
     }
 
-    public static void shiftLeftNTimes(int[] cycle, int yeets) {
-        if (cycle.length <= 1) {
+    public static void shiftLeftNTimes(int[] arr, int n) {
+        if (arr.length <= 1) {
             return;
         }
-        int realYeets = yeets % cycle.length;
-        for (int turn = 0; turn < realYeets; turn++) {
-            shiftLeft(cycle);
+        int shifts = n % arr.length;
+        if (shifts < 0) {
+            shifts += arr.length;
+        }
+        for (int i = 0; i < shifts; i++) {
+            shiftLeft(arr);
         }
     }
 }
